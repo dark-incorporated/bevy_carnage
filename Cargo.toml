@@ -650,3 +650,8 @@ required-features = ["flesh"]
 [[example]]
 name = "skinned"
 required-features = ["flesh"]
+
+# **Tests run optimised** (rust-speed-audit 2026-11-27, M1 Max, measured): the nextest run took 7.9 s at opt-level 1
+# against 45.5 s at 0, the same tests passing; a cold test build costs 228 s more. Development builds only.
+[profile.dev]
+opt-level = 1

@@ -4239,9 +4239,9 @@ checksum = "a6cb138bb79a146c1bd460005623e142ef0181e3d0219cb493e02f7d08a35695"
 
 [[package]]
 name = "isomesh"
-version = "0.0.10"
+version = "0.0.15"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7306d524f42aab4d398c77050d3dd9c71b2d96b56f017042e0e7fdda9ab455a0"
+checksum = "527ebcb3a2b25fc7acb92a8e00c0c69950e6953b89fb63e5bcd3714f9248da02"
 dependencies = [
  "libm",
 ]

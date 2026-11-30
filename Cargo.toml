@@ -460,7 +460,16 @@ serde = { version = "1.0", features = ["derive"], optional = true }
 # beyond it — `isomesh::mass`, the divergence-theorem volume/inertia/`asymmetry` work — was never
 # adopted here, so nothing this crate calls went with the rev. Revisit only to bump.
 #
-# **Bumped twice.**
+# **Bumped a third time, 2026-11-30: `0.0.10` → `0.0.15`.** Cost: **zero re-blessed numbers, measured not
+# assumed** — `cargo nextest run` is 515 passed, 3 skipped, unchanged. Every surface this crate touches
+# (`weld::Welder`, `validate::{check_determinism, validate_indexed, MeshReport, ValidateConfig}`,
+# `collider::{self, ColliderReadiness}`, `MeshBuffer`) kept its signature, and the frozen topology counts still
+# hold. 0.0.15's loud change — vertex positions moving on the default *extraction* path, 135 of 216 golden
+# hashes rebaselined — is unreachable from here for the same reason as before: this crate builds its
+# `MeshBuffer` itself (`audit::append`) and never calls an extractor. The bump is what lets the whole family
+# hold one isomesh version; `bevy_dark_factory` had been patching crates.io to reconcile the 0.0.10/0.0.11 split.
+#
+# **Bumped twice before that.**
 #
 # `4369e3c` → `22c3b35` (AG-013). Cost: one re-blessed number. `supports_inside_outside` gained a
 # `non_manifold_vertices == 0` clause, so the torso+head baseline's collider-ready count went 4 → 1.
@@ -494,7 +503,7 @@ serde = { version = "1.0", features = ["derive"], optional = true }
 # `isomesh::weld::Welder`, all of which the paragraph above measured byte-identical between `22c3b35`
 # and `aa82b0b`. The frozen topology counts in this crate's tests are computed by that validator, so
 # the swap is proven by `cargo test -p bevy_carnage --all-features`, not assumed.
-isomesh = { version = "0.0.10", default-features = false }
+isomesh = { version = "0.0.15", default-features = false }
 # **Transcendental arithmetic for the flesh tables.** `src/flesh.rs` bakes two lookup textures on the
 # CPU — Jensen's dipole integrated around Penner's ring, and the spectral blood film — and a golden
 # freezes their bytes. `std`'s `exp`/`sin`/`acos` are whatever the platform's libm is, which is not
